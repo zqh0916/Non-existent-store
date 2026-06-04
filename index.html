@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不存在的代購・日谷專賣鋪</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Zen+Antique&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --deep: #0d0d0f;
+    --panel: #111116;
+    --border: #2a2a35;
+    --accent: #c8a45a;
+    --accent2: #7b5ea7;
+    --red: #c0392b;
+    --text: #e8e0d0;
+    --muted: #6b6570;
+    --glow: rgba(200,164,90,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Noto Serif TC', serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(123,94,167,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(192,57,43,0.08) 0%, transparent 60%),
+      linear-gradient(180deg, #080808 0%, #0a0a10 100%);
+  }
+
+  /* diagonal crack lines */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(125deg, transparent 45%, rgba(200,164,90,0.03) 45.5%, transparent 46%),
+      linear-gradient(125deg, transparent 60%, rgba(200,164,90,0.02) 60.5%, transparent 61%),
+      linear-gradient(55deg, transparent 30%, rgba(123,94,167,0.04) 30.5%, transparent 31%);
+  }
+
+  .seal {
+    position: absolute;
+    top: 2rem;
+    right: 2.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    opacity: 0.5;
+    animation: fadeIn 2s ease 1s both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Zen Antique', serif;
+    font-size: clamp(2.4rem, 8vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.8s ease 0.15s both;
+  }
+
+  .hero-title .line1 {
+    display: block;
+    color: var(--text);
+    text-shadow: 0 0 60px rgba(200,164,90,0.2);
+  }
+
+  .hero-title .dot {
+    color: var(--accent);
+    margin: 0 0.2em;
+  }
+
+  .hero-title .line2 {
+    display: block;
+    font-size: 0.55em;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-top: 0.3em;
+    text-shadow: 0 0 30px rgba(200,164,90,0.3);
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 2rem auto;
+    position: relative;
+    z-index: 1;
+    animation: expandWidth 1s ease 0.5s both;
+  }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.8s ease 0.4s both;
+    line-height: 2;
+  }
+
+  .hero-sub span {
+    color: var(--text);
+    opacity: 0.7;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.8s ease 0.6s both;
+  }
+
+  .btn {
+    padding: 0.75rem 2rem;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    font-weight: 700;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .btn-primary:hover {
+    background: #d4b06a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(200,164,90,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* corner decorations */
+  .corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    z-index: 1;
+    animation: fadeIn 1.5s ease 0.8s both;
+  }
+  .corner-tl { top: 1.5rem; left: 1.5rem; border-top: 1px solid var(--accent); border-left: 1px solid var(--accent); }
+  .corner-br { bottom: 1.5rem; right: 1.5rem; border-bottom: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    overflow: hidden;
+    padding: 0.6rem 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+  }
+
+  .marquee-item {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    padding: 0 3rem;
+  }
+
+  .marquee-item span { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 5rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Zen Antique', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 400;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .section-line {
+    width: 60px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 3rem;
+  }
+
+  /* ── ANNOUNCEMENT ── */
+  .announce-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .announce-item {
+    background: var(--panel);
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    transition: background 0.2s;
+  }
+
+  .announce-item:hover { background: #141420; }
+
+  .announce-date {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    padding-top: 0.2rem;
+    white-space: nowrap;
+  }
+
+  .announce-tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid currentColor;
+    margin-bottom: 0.5rem;
+  }
+
+  .tag-new { color: var(--accent); }
+  .tag-pre { color: var(--accent2); }
+  .tag-ship { color: #4caf7d; }
+
+  .announce-body h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    line-height: 1.5;
+  }
+
+  .announce-body p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .announce-arrow {
+    color: var(--border);
+    font-size: 1rem;
+    padding-top: 0.2rem;
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .announce-item:hover .announce-arrow {
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  /* ── CATEGORIES ── */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .cat-item {
+    background: var(--panel);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: background 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .cat-item:hover {
+    background: #141420;
+    transform: translateY(-3px);
+  }
+
+  .cat-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+    filter: grayscale(0.3);
+  }
+
+  .cat-name {
+    font-family: 'Zen Antique', serif;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .cat-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+  }
+
+  /* ── HOW TO ORDER ── */
+  .steps {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    counter-reset: steps;
+  }
+
+  .step {
+    background: var(--panel);
+    padding: 1.75rem 2rem;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    counter-increment: steps;
+  }
+
+  .step-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.8rem;
+    color: var(--border);
+    line-height: 1;
+    padding-top: 0.1rem;
+  }
+
+  .step:hover .step-num { color: var(--accent); transition: color 0.3s; }
+
+  .step h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+
+  .step p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .step p a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ── NOTICE BOX ── */
+  .notice-box {
+    border: 1px solid var(--red);
+    background: rgba(192,57,43,0.05);
+    padding: 1.5rem 2rem;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .notice-box::before {
+    content: '！注意事項';
+    position: absolute;
+    top: -0.6rem;
+    left: 1.5rem;
+    background: var(--black);
+    padding: 0 0.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--red);
+  }
+
+  .notice-box ul {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .notice-box li {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.7;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .notice-box li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .contact-item {
+    background: var(--panel);
+    padding: 2rem;
+    text-align: center;
+    transition: background 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .contact-item:hover { background: #141420; }
+
+  .contact-platform {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-handle {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Zen Antique', serif;
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  .footer-note {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes expandWidth {
+    from { width: 0; opacity: 0; }
+    to   { width: 120px; opacity: 1; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    .announce-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .announce-date, .announce-arrow { display: none; }
+    .step { grid-template-columns: 2.5rem 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-br"></div>
+  <div class="seal">NICHIGU PROXY SHOP ・ EST.2025</div>
+
+  <p class="hero-eyebrow">— Japan Merchandise Proxy —</p>
+
+  <h1 class="hero-title">
+    <span class="line1">不存在的代購</span>
+    <span class="dot">・</span>
+    <span class="line2">日谷專賣鋪</span>
+  </h1>
+
+  <div class="hero-divider"></div>
+
+  <p class="hero-sub">
+    <span>台灣找不到的東西，我去找。</span><br>
+    日本動漫周邊・限定商品・活動谷子
+  </p>
+
+  <div class="hero-cta">
+    <a href="#order" class="btn btn-primary">查看下單方式</a>
+    <a href="#announce" class="btn btn-secondary">最新公告</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">入間同學 <span>IRUMA-KUN</span></span>
+    <span class="marquee-item">咒術迴戰 <span>JUJUTSU KAISEN</span></span>
+    <span class="marquee-item">東京復仇者 <span>TOKYO REVENGERS</span></span>
+    <span class="marquee-item">藍色監獄 <span>BLUE LOCK</span></span>
+    <span class="marquee-item">日本直送 <span>DIRECT FROM JAPAN</span></span>
+    <span class="marquee-item">限定商品 <span>LIMITED ITEMS</span></span>
+    <span class="marquee-item">入間同學 <span>IRUMA-KUN</span></span>
+    <span class="marquee-item">咒術迴戰 <span>JUJUTSU KAISEN</span></span>
+    <span class="marquee-item">東京復仇者 <span>TOKYO REVENGERS</span></span>
+    <span class="marquee-item">藍色監獄 <span>BLUE LOCK</span></span>
+    <span class="marquee-item">日本直送 <span>DIRECT FROM JAPAN</span></span>
+    <span class="marquee-item">限定商品 <span>LIMITED ITEMS</span></span>
+  </div>
+</div>
+
+<!-- ANNOUNCEMENTS -->
+<section class="section" id="announce">
+  <p class="section-label">// 最新公告 ANNOUNCEMENTS</p>
+  <h2 class="section-title">近期消息</h2>
+  <div class="section-line"></div>
+
+  <div class="announce-grid">
+    <div class="announce-item">
+      <span class="announce-date">2025<br>06.01</span>
+      <div class="announce-body">
+        <span class="announce-tag tag-new">NEW</span>
+        <h3>網站正式上線🎉</h3>
+        <p>日谷專賣鋪正式開業！目前接受入間同學及咒術迴戰相關商品預購，歡迎私訊詢問。</p>
+      </div>
+      <span class="announce-arrow">→</span>
+    </div>
+    <div class="announce-item">
+      <span class="announce-date">2025<br>05.28</span>
+      <div class="announce-body">
+        <span class="announce-tag tag-pre">PRE-ORDER</span>
+        <h3>入間同學新周邊預購開放中</h3>
+        <p>最新一彈壓克力立牌・色紙・透卡，數量有限，先到先得。</p>
+      </div>
+      <span class="announce-arrow">→</span>
+    </div>
+    <div class="announce-item">
+      <span class="announce-date">2025<br>05.15</span>
+      <div class="announce-body">
+        <span class="announce-tag tag-ship">SHIPPED</span>
+        <h3>五月第一批出貨完成</h3>
+        <p>已全數完成出貨通知，如有疑問請私訊確認。</p>
+      </div>
+      <span class="announce-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="items" style="padding-top:0">
+  <p class="section-label">// 商品類型 CATEGORIES</p>
+  <h2 class="section-title">我們代購什麼</h2>
+  <div class="section-line"></div>
+
+  <div class="cat-grid">
+    <div class="cat-item">
+      <span class="cat-icon">🃏</span>
+      <div class="cat-name">透卡・色紙</div>
+      <div class="cat-sub">CLEAR CARD / SHIKISHI</div>
+    </div>
+    <div class="cat-item">
+      <span class="cat-icon">🧸</span>
+      <div class="cat-name">絨毛・趴娃</div>
+      <div class="cat-sub">PLUSH / FIGURE</div>
+    </div>
+    <div class="cat-item">
+      <span class="cat-icon">📌</span>
+      <div class="cat-name">壓克力立牌</div>
+      <div class="cat-sub">ACRYLIC STAND</div>
+    </div>
+    <div class="cat-item">
+      <span class="cat-icon">🎴</span>
+      <div class="cat-name">扭蛋・一番賞</div>
+      <div class="cat-sub">GASHAPON / ICHIBAN KUJI</div>
+    </div>
+    <div class="cat-item">
+      <span class="cat-icon">📦</span>
+      <div class="cat-name">活動限定</div>
+      <div class="cat-sub">EVENT LIMITED</div>
+    </div>
+    <div class="cat-item">
+      <span class="cat-icon">✉️</span>
+      <div class="cat-name">其他代購</div>
+      <div class="cat-sub">OTHER ITEMS</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="section" id="order" style="padding-top:0">
+  <p class="section-label">// 下單流程 HOW TO ORDER</p>
+  <h2 class="section-title">如何購買</h2>
+  <div class="section-line"></div>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <div>
+        <h3>確認商品</h3>
+        <p>在公告或社群看到想要的商品後，記下商品名稱與規格（款式、數量）。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <div>
+        <h3>私訊詢問</h3>
+        <p>透過 Instagram 或 Discord 私訊，告知商品內容，我會確認庫存與報價（含代購費及運費）。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <div>
+        <h3>確認付款</h3>
+        <p>確認金額後，於期限內完成匯款，我方確認入帳後正式成立訂單。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">04</span>
+      <div>
+        <h3>等待出貨</h3>
+        <p>商品抵台後會主動通知，選擇超商取貨或面交，收到請確認商品狀況。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice-box">
+    <ul>
+      <li>所有訂單需先付款才正式成立，不接受貨到付款。</li>
+      <li>日本在售商品依匯率及代購費報價，最終金額以私訊確認為準。</li>
+      <li>商品為日本購入之正版品，但不負責個人喜好差異退換。</li>
+      <li>活動限定商品搶購不保證成功，若搶購失敗將全額退款。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="padding-top:0">
+  <p class="section-label">// 聯絡我們 CONTACT</p>
+  <h2 class="section-title">找到我們</h2>
+  <div class="section-line"></div>
+
+  <div class="contact-grid">
+    <a href="#" class="contact-item">
+      <div class="contact-platform">INSTAGRAM</div>
+      <div class="contact-handle">@nichigu_shop</div>
+      <div class="contact-note">商品展示・公告發布</div>
+    </a>
+    <a href="#" class="contact-item">
+      <div class="contact-platform">DISCORD</div>
+      <div class="contact-handle">日谷專賣鋪</div>
+      <div class="contact-note">社群・討論・預購通知</div>
+    </a>
+    <a href="#" class="contact-item">
+      <div class="contact-platform">LINE</div>
+      <div class="contact-handle">@nichigu</div>
+      <div class="contact-note">一對一訂單確認</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">不存在的代購<span>・</span>日谷專賣鋪</div>
+  <div class="footer-note">ALL ITEMS ARE GENUINE JAPANESE MERCHANDISE ・ 所有商品均為日本正版</div>
+</footer>
+
+</body>
+</html>
